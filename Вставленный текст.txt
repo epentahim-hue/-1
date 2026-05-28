@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Глэмпинг — Станица Смоленская</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0e0f0d;
+  --bg2: #141510;
+  --bg3: #1a1b16;
+  --card: #1e1f1a;
+  --accent: #c9a96e;
+  --accent2: #a07840;
+  --green: #4a6741;
+  --green2: #6b9464;
+  --text: #f0ede6;
+  --muted: #8a8578;
+  --border: rgba(201,169,110,0.18);
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'Montserrat', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+/* TYPOGRAPHY */
+h1 { font-family: var(--serif); font-size: clamp(2.8rem, 6vw, 5.5rem); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 500; line-height: 1.2; }
+h3 { font-family: var(--serif); font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 500; }
+.label { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.num { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; color: var(--accent); line-height: 1; }
+
+/* LAYOUT */
+section { padding: 100px 5vw; position: relative; }
+.container { max-width: 1200px; margin: 0 auto; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(14,15,13,0.2) 0%, rgba(14,15,13,0.5) 50%, rgba(14,15,13,0.95) 100%),
+    linear-gradient(135deg, #1a2a18 0%, #0e1a0c 40%, #0a120e 100%);
+}
+/* Pseudo forest silhouette */
+.hero-bg::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 45%;
+  background: linear-gradient(to top, #060a05 0%, transparent 100%);
+}
+.hero-trees {
+  position: absolute;
+  bottom: 18%; left: 0; right: 0;
+  height: 200px;
+  overflow: hidden;
+}
+.hero-mountains {
+  position: absolute;
+  top: 10%; left: 0; right: 0;
+  height: 60%;
+}
+.hero-content {
+  position: relative; z-index: 2;
+  padding: 0 5vw 80px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 8px 16px;
+  margin-bottom: 32px;
+}
+.hero-tag span { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent); }
+.hero-title { margin-bottom: 24px; }
+.hero-title em { font-style: italic; color: var(--accent); }
+.hero-sub { font-size: 16px; color: var(--muted); max-width: 560px; margin-bottom: 48px; line-height: 1.8; }
+.hero-pills { display: flex; gap: 12px; flex-wrap: wrap; }
+.pill {
+  padding: 8px 20px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 12px; font-weight: 500; letter-spacing: 0.08em;
+  color: var(--muted);
+  background: rgba(255,255,255,0.02);
+}
+.hero-scroll {
+  position: absolute; bottom: 32px; right: 5vw; z-index: 2;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+}
+.hero-scroll span { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); writing-mode: vertical-rl; }
+.scroll-line {
+  width: 1px; height: 60px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+@keyframes scrollPulse { 0%,100%{opacity:0.3} 50%{opacity:1} }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  padding: 20px 5vw;
+  display: flex; justify-content: space-between; align-items: center;
+  transition: background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled {
+  background: rgba(14,15,13,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: var(--serif); font-size: 18px; font-weight: 500; color: var(--text); }
+.nav-logo span { color: var(--accent); }
+.nav-links { display: flex; gap: 32px; }
+.nav-links a { font-size: 11px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.nav-links a:hover { color: var(--accent); }
+
+/* DIVIDER */
+.golden-line {
+  width: 48px; height: 1px;
+  background: linear-gradient(to right, transparent, var(--accent), transparent);
+  margin: 24px 0;
+}
+.golden-line.center { margin: 24px auto; }
+
+/* OVERVIEW METRICS */
+.overview-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-top: 64px;
+}
+.overview-divider { background: var(--border); }
+.overview-item {
+  padding: 40px 36px;
+  border-right: 1px solid var(--border);
+}
+.overview-item:last-child { border-right: none; }
+.overview-item:first-child { border-right: none; }
+
+/* CONCEPT */
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-top: 64px;
+}
+.concept-card {
+  background: var(--card);
+  padding: 48px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.concept-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+.concept-card:nth-child(3),
+.concept-card:nth-child(4) { margin-top: 2px; }
+.concept-num {
+  font-family: var(--serif);
+  font-size: 4rem;
+  font-weight: 700;
+  color: rgba(201,169,110,0.08);
+  position: absolute;
+  top: 20px; right: 24px;
+  line-height: 1;
+}
+
+/* MODULE SPECS */
+.specs-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: start;
+  margin-top: 64px;
+}
+.spec-visual {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+/* Barnhaus silhouette drawn with CSS */
+.barnhaus-svg { width: 100%; }
+.spec-list { list-style: none; }
+.spec-list li {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-size: 14px;
+}
+.spec-list li:last-child { border-bottom: none; }
+.spec-list .skey { color: var(--muted); }
+.spec-list .sval { font-weight: 500; color: var(--text); font-size: 13px; }
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  background: rgba(201,169,110,0.1);
+  border: 1px solid rgba(201,169,110,0.25);
+  border-radius: 2px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+/* INFRA */
+.infra-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+}
+.infra-item {
+  background: var(--card);
+  padding: 36px 32px;
+  transition: background 0.2s;
+}
+.infra-item:hover { background: #222318; }
+.infra-icon { font-size: 28px; margin-bottom: 16px; }
+.infra-item h3 { margin-bottom: 10px; font-size: 15px; }
+.infra-item p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+/* FINANCIAL */
+.fin-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 48px;
+}
+.fin-card {
+  background: var(--card);
+  padding: 36px 28px;
+  text-align: center;
+  border-top: 2px solid transparent;
+  transition: border-color 0.3s;
+}
+.fin-card:hover { border-color: var(--accent); }
+.fin-card .num { font-size: clamp(1.6rem, 3vw, 2.4rem); display: block; margin: 12px 0 8px; }
+.fin-card p { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+.capex-bars { margin-top: 48px; }
+.bar-row {
+  display: grid;
+  grid-template-columns: 220px 1fr 80px;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.bar-row:last-child { border-bottom: none; }
+.bar-label { font-size: 13px; color: var(--muted); }
+.bar-track { height: 4px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; background: linear-gradient(to right, var(--accent2), var(--accent)); }
+.bar-val { font-size: 13px; font-weight: 600; color: var(--text); text-align: right; }
+
+/* SCENARIO */
+.scenario-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 48px;
+}
+.scenario-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 48px 40px;
+}
+.scenario-card.featured {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, #1e1f1a, #1a1b14);
+}
+.scenario-card.featured .scenario-badge {
+  display: inline-block;
+  background: var(--accent);
+  color: #0e0f0d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border-radius: 2px;
+  margin-bottom: 20px;
+}
+.scenario-row {
+  display: flex; justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  font-size: 14px;
+}
+.scenario-row:last-child { border-bottom: none; }
+.scenario-row .sk { color: var(--muted); }
+.scenario-row .sv { font-weight: 600; color: var(--text); }
+.scenario-row .sv.gold { color: var(--accent); }
+
+/* RISKS */
+.risk-list { margin-top: 48px; display: flex; flex-direction: column; gap: 2px; }
+.risk-item {
+  display: grid;
+  grid-template-columns: 4px 1fr 120px;
+  gap: 24px;
+  align-items: start;
+  background: var(--card);
+  padding: 28px 32px 28px 28px;
+}
+.risk-stripe { border-radius: 2px; align-self: stretch; }
+.risk-stripe.r1 { background: #e05a4e; }
+.risk-stripe.r2 { background: var(--accent); }
+.risk-stripe.r3 { background: var(--green2); }
+.risk-body h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.risk-body p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.risk-tag {
+  align-self: start;
+  text-align: center;
+  font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 5px 10px;
+  border-radius: 2px;
+}
+.risk-tag.high { background: rgba(224,90,78,0.15); color: #e05a4e; border: 1px solid rgba(224,90,78,0.3); }
+.risk-tag.med { background: rgba(201,169,110,0.1); color: var(--accent); border: 1px solid var(--border); }
+.risk-tag.low { background: rgba(107,148,100,0.1); color: var(--green2); border: 1px solid rgba(107,148,100,0.3); }
+
+/* TIMELINE */
+.timeline { margin-top: 64px; position: relative; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 24px; left: 0; right: 0;
+  height: 1px;
+  background: var(--border);
+}
+.timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+}
+.tl-item { padding: 0 16px; position: relative; }
+.tl-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  margin-bottom: 20px;
+  position: relative; z-index: 1;
+}
+.tl-item.active .tl-dot { background: var(--accent); }
+.tl-phase { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.tl-title { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+.tl-date { font-size: 11px; color: var(--muted); }
+
+/* CTA */
+.cta-section {
+  background: var(--card);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 120px 5vw;
+}
+.cta-section h2 { margin-bottom: 20px; }
+.cta-section p { color: var(--muted); max-width: 480px; margin: 0 auto 48px; font-size: 15px; }
+.cta-btn {
+  display: inline-block;
+  padding: 16px 48px;
+  background: var(--accent);
+  color: #0e0f0d;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+  border-radius: 2px;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+.cta-btn:hover { background: var(--accent2); transform: translateY(-2px); }
+
+/* FOOTER */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  padding: 40px 5vw;
+  display: flex; justify-content: space-between; align-items: center;
+}
+footer .fl { font-family: var(--serif); font-size: 16px; }
+footer .fl span { color: var(--accent); }
+footer .fr { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+
+/* SECTION HEADER */
+.sec-header { margin-bottom: 8px; }
+.sec-title { margin: 8px 0 0; }
+
+/* FADE IN ANIMATION */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* P&L TABLE */
+.pl-table { width: 100%; border-collapse: collapse; margin-top: 48px; font-size: 14px; }
+.pl-table th {
+  padding: 12px 20px;
+  text-align: right;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+.pl-table th:first-child { text-align: left; }
+.pl-table td {
+  padding: 14px 20px;
+  text-align: right;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  color: var(--text);
+}
+.pl-table td:first-child { text-align: left; color: var(--muted); font-size: 13px; }
+.pl-table .total td {
+  border-top: 1px solid var(--border);
+  font-weight: 600;
+  color: var(--text);
+  font-size: 14px;
+}
+.pl-table .total td:first-child { color: var(--text); }
+.pl-table .highlight td { color: var(--accent); }
+.pos { color: #6b9464 !important; }
+.neg { color: #c0524a !important; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">СМОЛЕНСКАЯ <span>ГЛЭМП</span></div>
+  <div class="nav-links">
+    <a href="#concept">Концепция</a>
+    <a href="#module">Модуль</a>
+    <a href="#finances">Финансы</a>
+    <a href="#timeline">График</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <svg class="hero-mountains" viewBox="0 0 1440 500" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="0,500 200,180 400,320 550,120 750,300 900,80 1100,260 1300,140 1440,200 1440,500" fill="#0d1a0b" opacity="0.7"/>
+      <polygon points="0,500 150,250 320,380 480,180 680,350 860,150 1060,300 1250,200 1440,280 1440,500" fill="#091408" opacity="0.9"/>
+    </svg>
+    <!-- Tree silhouettes -->
+    <svg class="hero-trees" viewBox="0 0 1440 200" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <g fill="#050d04">
+        <polygon points="40,200 80,80 120,200"/>
+        <polygon points="30,200 80,50 130,200"/>
+        <polygon points="110,200 140,100 170,200"/>
+        <polygon points="180,200 220,70 260,200"/>
+        <polygon points="170,200 220,40 270,200"/>
+        <polygon points="300,200 330,110 360,200"/>
+        <polygon points="380,200 420,60 460,200"/>
+        <polygon points="370,200 420,30 470,200"/>
+        <polygon points="500,200 535,90 570,200"/>
+        <polygon points="600,200 640,55 680,200"/>
+        <polygon points="590,200 640,25 690,200"/>
+        <polygon points="720,200 750,85 780,200"/>
+        <polygon points="820,200 860,65 900,200"/>
+        <polygon points="810,200 860,35 910,200"/>
+        <polygon points="940,200 975,95 1010,200"/>
+        <polygon points="1040,200 1080,50 1120,200"/>
+        <polygon points="1030,200 1080,20 1130,200"/>
+        <polygon points="1160,200 1200,75 1240,200"/>
+        <polygon points="1280,200 1320,60 1360,200"/>
+        <polygon points="1270,200 1320,30 1370,200"/>
+        <polygon points="1390,200 1420,100 1450,200"/>
+      </g>
+    </svg>
+    <!-- Barnhouse silhouettes -->
+    <svg style="position:absolute;bottom:17%;left:8%;opacity:0.4;" width="120" height="80" viewBox="0 0 120 80">
+      <polygon points="60,5 0,40 120,40" fill="#0d1a0b"/>
+      <rect x="5" y="40" width="110" height="40" fill="#0d1a0b"/>
+      <rect x="45" y="50" width="30" height="30" fill="#1a2e18"/>
+    </svg>
+    <svg style="position:absolute;bottom:17%;left:20%;opacity:0.35;" width="90" height="65" viewBox="0 0 90 65">
+      <polygon points="45,5 0,32 90,32" fill="#0a1608"/>
+      <rect x="4" y="32" width="82" height="33" fill="#0a1608"/>
+    </svg>
+    <svg style="position:absolute;bottom:17%;left:30%;opacity:0.45;" width="130" height="90" viewBox="0 0 130 90">
+      <polygon points="65,4 0,42 130,42" fill="#0d1a0b"/>
+      <rect x="5" y="42" width="120" height="48" fill="#0d1a0b"/>
+      <rect x="48" y="52" width="34" height="38" fill="#1a2e18"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span>Инвестиционный проект · 2026–2027</span>
+    </div>
+    <h1 class="hero-title">
+      Глэмпинг<br>
+      <em>Станица Смоленская</em><br>
+      Краснодарский край
+    </h1>
+    <p class="hero-sub">15 домиков в стиле барнхаус · ресторан · баня · SPA-территория.<br>65,5 млн ₽ инвестиций — 93–133 млн ₽ стоимость бизнеса.</p>
+    <div class="hero-pills">
+      <div class="pill">2,19 га · собственность</div>
+      <div class="pill">Лес и горы · ст. Смоленская</div>
+      <div class="pill">Открытие апрель 2027</div>
+      <div class="pill">IRR 21–34%</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- OVERVIEW -->
+<section style="padding: 80px 5vw; background: var(--bg2); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="overview-grid fade-up">
+      <div class="overview-item" style="border-right: 1px solid var(--border);">
+        <div class="label">Проект</div>
+        <div class="golden-line"></div>
+        <h2 style="font-size:1.4rem; line-height:1.5;">Глэмпинг-комплекс премиум-класса на природе Краснодарского края</h2>
+        <p style="font-size:13px; color:var(--muted); margin-top:16px; line-height:1.8;">15 домиков барнхаус на ЛСТК-каркасе с панорамным остеклением, рестораном, баней и развитой инфраструктурой. Круглогодичная работа.</p>
+      </div>
+      <div></div>
+      <div class="overview-item">
+        <div class="label">Инвестиции</div>
+        <div class="num" style="margin: 16px 0 4px;">65,5</div>
+        <div style="font-size:13px; color:var(--muted);">млн рублей под ключ</div>
+      </div>
+      <div class="overview-item" style="border-left: 1px solid var(--border);">
+        <div class="label">Выручка год 2</div>
+        <div class="num" style="margin: 16px 0 4px;">38–42</div>
+        <div style="font-size:13px; color:var(--muted);">млн рублей / год</div>
+      </div>
+      <div class="overview-item" style="border-left: 1px solid var(--border);">
+        <div class="label">Окупаемость</div>
+        <div class="num" style="margin: 16px 0 4px;">5,8</div>
+        <div style="font-size:13px; color:var(--muted);">лет или продажа бизнеса</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section id="concept" style="background: var(--bg);">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <div class="label">01 — Концепция</div>
+      <h2 class="sec-title">Природа. Комфорт.<br>Незабываемый опыт.</h2>
+    </div>
+    <div class="concept-grid fade-up" style="margin-top:48px;">
+      <div class="concept-card">
+        <div class="concept-num">01</div>
+        <div class="label" style="margin-bottom:16px;">Локация</div>
+        <h3>Живописные холмы и лес</h3>
+        <div class="golden-line"></div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.8;">Станица Смоленская — 2,19 га собственной земли в окружении леса и горных хребтов. Прямой выезд с асфальтированной трассы. Скважина, независимые коммуникации. Полная приватность.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-num">02</div>
+        <div class="label" style="margin-bottom:16px;">Продукт</div>
+        <h3>Барнхаус на сваях</h3>
+        <div class="golden-line"></div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.8;">Современный металлокаркасный домик 35–55 м² с панорамным остеклением, тёплым полом, террасой с видом на горы. Фальцевая кровля, сэндвич-панели 100 мм. Стиль: тёмное дерево + металл.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-num">03</div>
+        <div class="label" style="margin-bottom:16px;">Аудитория</div>
+        <h3>Пары, семьи, корпоративы</h3>
+        <div class="golden-line"></div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.8;">Платёжеспособная аудитория 25–45 лет из Краснодара, Ростова-на-Дону, Ставрополя. Средний чек 18–22 тыс. ₽/ночь. Повторные визиты за счёт сезонных программ и зимнего отдыха.</p>
+      </div>
+      <div class="concept-card">
+        <div class="concept-num">04</div>
+        <div class="label" style="margin-bottom:16px;">Отличие</div>
+        <h3>Круглогодичный формат</h3>
+        <div class="golden-line"></div>
+        <p style="font-size:14px; color:var(--muted); line-height:1.8;">Зимний сезон — тёплые домики, баня, чан, горные треки. Летний — природа, активности, ресторан. Каждый сезон — отдельный продукт. Загрузка 35–80% в зависимости от сезона.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULE -->
+<section id="module" style="background: var(--bg2); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <div class="label">02 — Модуль</div>
+      <h2 class="sec-title">Домик барнхаус 35 м²<br><span style="color:var(--accent);">6,0 × 6,0 м</span></h2>
+    </div>
+    <div class="specs-layout fade-up">
+      <div>
+        <!-- SVG barnhaus diagram -->
+        <div class="spec-visual">
+          <svg class="barnhaus-svg" viewBox="0 0 400 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- Ground -->
+            <line x1="20" y1="255" x2="380" y2="255" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+            <!-- Piles -->
+            <rect x="75" y="245" width="8" height="16" fill="#4a6741"/>
+            <rect x="195" y="245" width="8" height="16" fill="#4a6741"/>
+            <rect x="315" y="245" width="8" height="16" fill="#4a6741"/>
+            <!-- Main body -->
+            <rect x="60" y="160" width="280" height="88" fill="#1e2018" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+            <!-- Roof -->
+            <polygon points="200,60 50,160 350,160" fill="#151610" stroke="rgba(201,169,110,0.4)" stroke-width="1.5"/>
+            <!-- Roof ridge -->
+            <line x1="200" y1="60" x2="200" y2="62" stroke="var(--accent)" stroke-width="2"/>
+            <!-- Large front window -->
+            <polygon points="200,80 130,152 270,152" fill="rgba(74,103,65,0.15)" stroke="rgba(201,169,110,0.3)" stroke-width="1"/>
+            <!-- Door -->
+            <rect x="172" y="198" width="56" height="50" fill="#131408" stroke="rgba(201,169,110,0.25)" stroke-width="1"/>
+            <rect x="174" y="200" width="52" height="46" fill="rgba(74,103,65,0.1)"/>
+            <!-- Side windows -->
+            <rect x="78" y="175" width="42" height="30" fill="rgba(74,103,65,0.1)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+            <rect x="280" y="175" width="42" height="30" fill="rgba(74,103,65,0.1)" stroke="rgba(201,169,110,0.2)" stroke-width="1"/>
+            <!-- Terrace -->
+            <rect x="30" y="240" width="80" height="6" fill="#2a2e20"/>
+            <line x1="30" y1="240" x2="30" y2="255" stroke="#4a6741" stroke-width="2"/>
+            <line x1="110" y1="240" x2="110" y2="255" stroke="#4a6741" stroke-width="2"/>
+            <!-- Terrace floor -->
+            <rect x="30" y="240" width="80" height="4" fill="#3a3e28" stroke="rgba(201,169,110,0.15)" stroke-width="0.5"/>
+            <!-- Dimension lines -->
+            <g stroke="rgba(201,169,110,0.4)" stroke-width="0.5" fill="none">
+              <line x1="60" y1="272" x2="340" y2="272"/>
+              <line x1="60" y1="268" x2="60" y2="276"/>
+              <line x1="340" y1="268" x2="340" y2="276"/>
+            </g>
+            <text x="200" y="278" text-anchor="middle" fill="rgba(201,169,110,0.7)" font-size="11" font-family="Montserrat">6,0 м</text>
+            <g stroke="rgba(201,169,110,0.4)" stroke-width="0.5" fill="none">
+              <line x1="20" y1="160" x2="20" y2="248"/>
+              <line x1="16" y1="160" x2="24" y2="160"/>
+              <line x1="16" y1="248" x2="24" y2="248"/>
+            </g>
+            <text x="14" y="210" text-anchor="middle" fill="rgba(201,169,110,0.7)" font-size="11" font-family="Montserrat" transform="rotate(-90,14,210)">2,45 м</text>
+            <!-- Height to ridge -->
+            <line x1="370" y1="60" x2="370" y2="160" stroke="rgba(201,169,110,0.4)" stroke-width="0.5" stroke-dasharray="3,3"/>
+            <text x="384" y="115" text-anchor="middle" fill="rgba(201,169,110,0.7)" font-size="10" font-family="Montserrat" transform="rotate(-90,384,115)">3,45 м</text>
+            <!-- Label accent line -->
+            <line x1="60" y1="160" x2="340" y2="160" stroke="rgba(201,169,110,0.15)" stroke-width="0.5" stroke-dasharray="4,4"/>
+            <!-- Warm glow effect from window -->
+            <ellipse cx="200" cy="248" rx="60" ry="6" fill="rgba(201,169,110,0.04)"/>
+          </svg>
+          <div style="display:flex; gap:16px; margin-top:20px; flex-wrap:wrap;">
+            <span class="badge">Барнхаус</span>
+            <span class="badge">ЛСТК каркас</span>
+            <span class="badge">Сэндвич 100 мм</span>
+            <span class="badge">Фальцевая кровля</span>
+          </div>
+        </div>
+
+        <!-- Floor plan summary -->
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:2px; padding:32px; margin-top:2px;">
+          <div class="label" style="margin-bottom:16px;">Планировка</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:2px;">
+            <div style="background:rgba(74,103,65,0.08); border:1px solid rgba(74,103,65,0.2); padding:16px; text-align:center;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Спальня + гостиная</div>
+              <div style="font-size:20px;font-family:var(--serif);font-weight:500;color:var(--accent);">19,5 м²</div>
+            </div>
+            <div style="background:rgba(201,169,110,0.06); border:1px solid var(--border); padding:16px; text-align:center;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Терраса</div>
+              <div style="font-size:20px;font-family:var(--serif);font-weight:500;color:var(--accent);">12,0 м²</div>
+            </div>
+            <div style="background:rgba(201,169,110,0.04); border:1px solid var(--border); padding:16px; text-align:center;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">С/У</div>
+              <div style="font-size:20px;font-family:var(--serif);font-weight:500;color:var(--text);">4,0 м²</div>
+            </div>
+            <div style="background:rgba(201,169,110,0.04); border:1px solid var(--border); padding:16px; text-align:center;">
+              <div style="font-size:11px;color:var(--muted);margin-bottom:4px;">Прихожая</div>
+              <div style="font-size:20px;font-family:var(--serif);font-weight:500;color:var(--text);">2,5 м²</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="label" style="margin-bottom:16px;">Технические характеристики</div>
+        <ul class="spec-list">
+          <li><span class="skey">Площадь внутренняя</span><span class="sval">35,0 м²</span></li>
+          <li><span class="skey">Площадь с террасой</span><span class="sval">47,0 м²</span></li>
+          <li><span class="skey">Размеры</span><span class="sval">6,0 × 6,0 м</span></li>
+          <li><span class="skey">Этажность</span><span class="sval">1 этаж</span></li>
+          <li><span class="skey">Высота в коньке</span><span class="sval">3,45 м</span></li>
+          <li><span class="skey">Высота потолков</span><span class="sval">2,30 м</span></li>
+          <li><span class="skey">Вместимость</span><span class="sval">2–4 человека</span></li>
+          <li><span class="skey">Каркас</span><span class="sval">Стальной ЛСТК</span></li>
+          <li><span class="skey">Стены</span><span class="sval">Сэндвич-панели 100 мм (минвата)</span></li>
+          <li><span class="skey">Кровля</span><span class="sval">Фальцевая / сэндвич 150 мм</span></li>
+          <li><span class="skey">Фундамент</span><span class="sval">Винтовые сваи</span></li>
+          <li><span class="skey">Окна</span><span class="sval">Алюм. профиль, энергосберегающие</span></li>
+          <li><span class="skey">Отопление</span><span class="sval">Электроконвекторы + тёплый пол</span></li>
+          <li><span class="skey">Инженерия</span><span class="sval">Скрытая разводка</span></li>
+          <li><span class="skey">Стоимость модуля</span><span class="sval" style="color:var(--accent);">~1,5 млн ₽</span></li>
+        </ul>
+
+        <div style="margin-top:32px; background:var(--card); border:1px solid var(--border); border-radius:2px; padding:28px;">
+          <div class="label" style="margin-bottom:12px;">Состав инфраструктуры</div>
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">15 домиков барнхаус · основной продукт</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">Ресторан / кафе на 50 мест</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">Баня — 2 блока + чан</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--green2);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">Административный корпус + рецепция</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--green2);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">Зона кострища + активностей</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--green2);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">Парковка, дорожки, освещение</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;font-size:13px;">
+              <span style="width:6px;height:6px;border-radius:50%;background:var(--muted);flex-shrink:0;"></span>
+              <span style="color:var(--muted);">Скважина + септик + ЛЭП (с нуля)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCES -->
+<section id="finances" style="background: var(--bg);">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <div class="label">03 — Финансовая модель</div>
+      <h2 class="sec-title">Инвестиции и отдача</h2>
+    </div>
+
+    <!-- Key metrics -->
+    <div class="fin-grid fade-up">
+      <div class="fin-card">
+        <div class="label">CAPEX</div>
+        <span class="num">65,5</span>
+        <p>млн ₽<br>полный бюджет под ключ</p>
+      </div>
+      <div class="fin-card">
+        <div class="label">Выручка год 2</div>
+        <span class="num">42,1</span>
+        <p>млн ₽<br>при загрузке 62%</p>
+      </div>
+      <div class="fin-card">
+        <div class="label">EBITDA</div>
+        <span class="num">44%</span>
+        <p>маржа<br>19,8 млн ₽/год</p>
+      </div>
+      <div class="fin-card">
+        <div class="label">IRR</div>
+        <span class="num">21–34%</span>
+        <p>в зависимости<br>от сценария выхода</p>
+      </div>
+    </div>
+
+    <!-- CAPEX breakdown -->
+    <div class="fade-up" style="margin-top:64px;">
+      <div class="label" style="margin-bottom:24px;">Структура CAPEX</div>
+      <div class="capex-bars">
+        <div class="bar-row"><span class="bar-label">15 модулей барнхаус</span><div class="bar-track"><div class="bar-fill" style="width:34%"></div></div><span class="bar-val">22,5 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Ресторан / кафе (50 мест)</span><div class="bar-track"><div class="bar-fill" style="width:12%"></div></div><span class="bar-val">8,0 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Коммуникации (скважина, ЛЭП, септик)</span><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><span class="bar-val">9,0 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Дороги, парковка, освещение</span><div class="bar-track"><div class="bar-fill" style="width:7%"></div></div><span class="bar-val">4,5 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Ландшафт и благоустройство</span><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><span class="bar-val">5,0 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Баня (2 блока + чан)</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><span class="bar-val">3,5 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Проектирование и надзор</span><div class="bar-track"><div class="bar-fill" style="width:5%"></div></div><span class="bar-val">3,5 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Маркетинг до открытия</span><div class="bar-track"><div class="bar-fill" style="width:3%"></div></div><span class="bar-val">2,0 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Юридика и разрешения</span><div class="bar-track"><div class="bar-fill" style="width:2%"></div></div><span class="bar-val">1,5 млн</span></div>
+        <div class="bar-row"><span class="bar-label">Резервный фонд (10%)</span><div class="bar-track"><div class="bar-fill" style="width:9%; background: linear-gradient(to right,#4a6741,#6b9464);"></div></div><span class="bar-val">6,0 млн</span></div>
+      </div>
+    </div>
+
+    <!-- P&L -->
+    <div class="fade-up" style="margin-top:64px;">
+      <div class="label" style="margin-bottom:8px;">P&L прогноз</div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:4px;">млн ₽ · открытие апрель 2027</p>
+      <table class="pl-table">
+        <thead>
+          <tr>
+            <th>Показатель</th>
+            <th>2027 (9 мес)</th>
+            <th>2028</th>
+            <th>2029</th>
+            <th>2030</th>
+            <th>2031</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Выручка (прожив.)</td><td>10,2</td><td>20,5</td><td>22,7</td><td>23,5</td><td>24,5</td></tr>
+          <tr><td>Ресторан + баня</td><td>8,3</td><td>17,5</td><td>19,4</td><td>20,5</td><td>21,5</td></tr>
+          <tr class="highlight"><td>Выручка итого</td><td>18,5</td><td>38,0</td><td>42,1</td><td>44,0</td><td>46,0</td></tr>
+          <tr><td>OPEX</td><td style="color:var(--muted);">12,0</td><td style="color:var(--muted);">20,5</td><td style="color:var(--muted);">22,3</td><td style="color:var(--muted);">23,0</td><td style="color:var(--muted);">23,8</td></tr>
+          <tr><td>EBITDA</td><td>6,5</td><td>17,5</td><td>19,8</td><td>21,0</td><td>22,2</td></tr>
+          <tr><td>Чистая прибыль</td><td class="pos">4,5</td><td class="pos">14,2</td><td class="pos">16,5</td><td class="pos">17,7</td><td class="pos">18,9</td></tr>
+          <tr class="total"><td>Накопленный CF</td><td class="neg">−61,0</td><td class="neg">−46,8</td><td class="neg">−30,3</td><td class="neg">−12,6</td><td class="pos">+6,3</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Scenarios -->
+    <div class="fade-up" style="margin-top:64px;">
+      <div class="label" style="margin-bottom:24px;">Сценарии для инвестора</div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <h3 style="margin-bottom:20px;">Сценарий А<br><span style="color:var(--muted);font-size:14px;font-family:var(--sans);font-weight:300;">Операционный доход</span></h3>
+          <div class="scenario-row"><span class="sk">Инвестиции</span><span class="sv">65,5 млн ₽</span></div>
+          <div class="scenario-row"><span class="sk">Выручка год 2</span><span class="sv">38–42 млн ₽</span></div>
+          <div class="scenario-row"><span class="sk">EBITDA год 2</span><span class="sv">17–20 млн ₽</span></div>
+          <div class="scenario-row"><span class="sk">Простой PP</span><span class="sv">5,5–6,5 лет</span></div>
+          <div class="scenario-row"><span class="sk">IRR</span><span class="sv">19–23%</span></div>
+        </div>
+        <div class="scenario-card featured">
+          <div class="scenario-badge">Рекомендуется</div>
+          <h3 style="margin-bottom:20px;">Сценарий Б<br><span style="color:var(--muted);font-size:14px;font-family:var(--sans);font-weight:300;">Продажа бизнеса</span></h3>
+          <div class="scenario-row"><span class="sk">Год продажи</span><span class="sv gold">2030–2031</span></div>
+          <div class="scenario-row"><span class="sk">Оценка (EBITDA×5–6)</span><span class="sv gold">105–133 млн ₽</span></div>
+          <div class="scenario-row"><span class="sk">Накопл. прибыль</span><span class="sv">~52 млн ₽</span></div>
+          <div class="scenario-row"><span class="sk">Суммарный доход</span><span class="sv gold">157–185 млн ₽</span></div>
+          <div class="scenario-row"><span class="sk">IRR (exit)</span><span class="sv gold">28–34%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RISKS -->
+<section style="background: var(--bg2); border-top: 1px solid var(--border);">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <div class="label">04 — Риски и митигация</div>
+      <h2 class="sec-title">Управляемые риски</h2>
+    </div>
+    <div class="risk-list fade-up">
+      <div class="risk-item">
+        <div class="risk-stripe r1"></div>
+        <div class="risk-body">
+          <h4>ВРИ — сельхозпроизводство</h4>
+          <p>Текущий ВРИ не предусматривает туристические объекты. Необходима смена на «рекреационную деятельность» или «агротуризм». Заключение юриста получено — процедура инициирована первым приоритетом.</p>
+        </div>
+        <div class="risk-tag high">Высокий</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-stripe r2"></div>
+        <div class="risk-body">
+          <h4>Коммуникации с нуля</h4>
+          <p>Скважина, септик, подключение к ЛЭП — 9 млн ₽ и 3–6 месяцев работ. Риск сдвига сроков. Митигация: заключить договор с подрядчиком в первом квартале 2026, заложить резерв +2 млн ₽.</p>
+        </div>
+        <div class="risk-tag med">Средний</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-stripe r2"></div>
+        <div class="risk-body">
+          <h4>Загрузка в год 1</h4>
+          <p>Первый сезон (2027) — загрузка 40–50%, а не 62%. Модель учитывает это в P&L. Для раннего старта продаж: пресофт-маркетинг за 3 месяца до открытия, партнёрство с OTA (Суточно, Ostrovok).</p>
+        </div>
+        <div class="risk-tag med">Средний</div>
+      </div>
+      <div class="risk-item">
+        <div class="risk-stripe r3"></div>
+        <div class="risk-body">
+          <h4>Отсутствие опыта в гостиничном бизнесе</h4>
+          <p>Закрывается привлечением профессиональной управляющей компании с опытом в глемпингах/эко-отелях. УК включается в OPEX как 5–8% от выручки. Отдельный KPI — загрузка и NPS.</p>
+        </div>
+        <div class="risk-tag low">Низкий</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="background: var(--bg);">
+  <div class="container">
+    <div class="sec-header fade-up">
+      <div class="label">05 — График реализации</div>
+      <h2 class="sec-title">От концепции до открытия</h2>
+    </div>
+    <div class="timeline fade-up">
+      <div class="timeline-grid">
+        <div class="tl-item active">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Фаза 1</div>
+          <div class="tl-title">Юридика и земля</div>
+          <div class="tl-date">Июнь — Авг 2026</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">Смена ВРИ, оформление ИП, финансирование</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Фаза 2</div>
+          <div class="tl-title">Проектирование</div>
+          <div class="tl-date">Авг — Окт 2026</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">Генплан, рабочий проект, смета, тендер</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Фаза 3</div>
+          <div class="tl-title">Коммуникации</div>
+          <div class="tl-date">Сен — Дек 2026</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">Скважина, септик, ЛЭП, дороги</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Фаза 4</div>
+          <div class="tl-title">Строительство</div>
+          <div class="tl-date">Окт 2026 — Фев 2027</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">Модули, ресторан, баня, адм. корпус</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-phase">Фаза 5</div>
+          <div class="tl-title">Оснащение</div>
+          <div class="tl-date">Фев — Мар 2027</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">Мебель, оборудование, благоустройство</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot" style="border-color:var(--green2);"></div>
+          <div class="tl-phase" style="color:var(--green2);">Открытие</div>
+          <div class="tl-title">Запуск</div>
+          <div class="tl-date">01 Апреля 2027</div>
+          <p style="font-size:12px;color:var(--muted);margin-top:8px;line-height:1.6;">Старт продаж, сезон 2027</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="label" style="margin-bottom:20px;">Следующий шаг</div>
+    <h2>Готовы обсудить<br><em style="color:var(--accent);">условия участия?</em></h2>
+    <div class="golden-line center"></div>
+    <p>Проект с подтверждённым земельным участком, готовым архитектурным решением и финансовой моделью. Открытие апрель 2027.</p>
+    <div style="display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <span style="display:inline-block;padding:16px 48px;border:1px solid var(--border);border-radius:2px;font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--text);">Скачать презентацию</span>
+      <span style="display:inline-block;padding:16px 48px;background:var(--accent);color:#0e0f0d;border-radius:2px;font-size:12px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;cursor:pointer;">Обсудить проект</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">СМОЛЕНСКАЯ <span>ГЛЭМП</span></div>
+  <div class="fr">Конфиденциально · Только для инвесторов · 2026</div>
+</footer>
+
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// Fade-up observer
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      // Stagger children
+      const children = e.target.querySelectorAll('.concept-card, .fin-card, .bar-row, .scenario-card, .risk-item, .tl-item');
+      children.forEach((c, i) => {
+        c.style.transitionDelay = (i * 0.08) + 's';
+        c.style.opacity = '0';
+        c.style.transform = 'translateY(16px)';
+        c.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        setTimeout(() => {
+          c.style.opacity = '1';
+          c.style.transform = 'translateY(0)';
+        }, 100 + i * 80);
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Animate bar fills
+const barObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.querySelectorAll('.bar-fill').forEach(bar => {
+        const w = bar.style.width;
+        bar.style.width = '0';
+        bar.style.transition = 'width 1s ease';
+        setTimeout(() => bar.style.width = w, 200);
+      });
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.capex-bars').forEach(el => barObserver.observe(el));
+</script>
+</body>
+</html>
